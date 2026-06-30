@@ -1,0 +1,20 @@
+# Render "Blueprint" — lets Render auto-create your backend service.
+# In Render: New + → Blueprint → pick this repo → it reads this file.
+services:
+  - type: web
+    name: mern-ecommerce-api
+    runtime: node
+    rootDir: server          # the backend lives in /server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true  # Render generates a secure random secret for you
+      - key: MONGO_URI
+        sync: false          # Render will PROMPT you to paste this (from Atlas)
+      - key: CLIENT_URL
+        sync: false          # paste your Vercel URL here after the frontend deploys
